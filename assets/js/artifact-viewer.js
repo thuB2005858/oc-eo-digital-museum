@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 console.log('ARTIFACT VIEWER ĐÃ ĐƯỢC TẢI!');
 
@@ -93,8 +94,12 @@ if (container) {
         controls.update();
     }
 
-    // 6. Tải mô hình
+    // 6. Cấu hình DRACOLoader và tải mô hình
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/draco/');
+
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
 
     loader.load(
         container.dataset.model,
