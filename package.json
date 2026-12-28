@@ -1,0 +1,14 @@
+{
+  "name": "oc-eo-digital-museum",
+  "version": "1.0.0",
+  "description": "Bao tang so Oc Eo - Ba The",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

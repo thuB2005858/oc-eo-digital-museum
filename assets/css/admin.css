@@ -1,0 +1,1172 @@
+/* ========================================
+   ADMIN - BAO TANG SO OC EO
+   Mau chu dao: Do ruou vang - Nau - Vang dong
+======================================== */
+
+:root {
+    --burgundy: #681F2D;
+    --burgundy-dark: #4B1722;
+    --burgundy-light: #873B49;
+
+    --brown: #432820;
+    --brown-light: #79533E;
+
+    --gold: #C49A5A;
+    --gold-light: #E1C18B;
+
+    --cream: #F4EDE2;
+    --cream-dark: #E9DCCB;
+
+    --white: #FFFFFF;
+    --text: #382820;
+    --text-light: #78675B;
+    --border: #DDCDBB;
+
+    --shadow: 0 5px 20px rgba(67, 40, 32, 0.08);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #F6F2EC;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.admin-layout {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg,
+            var(--burgundy-dark),
+            var(--burgundy));
+    color: var(--white);
+    padding: 30px 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5;
+    padding: 12px 8px 28px;
+    margin-bottom: 25px;
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 9px;
+    color: #F3E8DE;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--gold-light);
+    padding-left: 21px;
+}
+
+.sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    font-weight: 700;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 35px 42px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--white);
+    padding: 22px 28px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: var(--burgundy);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.admin-header p {
+    color: var(--text-light);
+    font-size: 14px;
+    background: var(--cream);
+    padding: 9px 16px;
+    border-radius: 30px;
+}
+
+.admin-header p::before {
+    content: "●";
+    color: #65966C;
+    font-size: 10px;
+    margin-right: 9px;
+}
+
+/* ========================================
+   WELCOME SECTION
+======================================== */
+
+.welcome-section {
+    background: linear-gradient(120deg,
+            var(--burgundy),
+            var(--burgundy-light));
+    padding: 35px 38px;
+    border-radius: 14px;
+    color: var(--white);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(104, 31, 45, 0.15);
+}
+
+.welcome-section::after {
+    content: "OC EO";
+    position: absolute;
+    right: 30px;
+    bottom: -25px;
+    font-size: 90px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.06);
+    letter-spacing: 5px;
+    pointer-events: none;
+}
+
+.welcome-section h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: var(--gold-light);
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-section p {
+    max-width: 650px;
+    color: #F5E9E4;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   DASHBOARD CARDS
+======================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 27px 25px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gold);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(67, 40, 32, 0.13);
+    border-color: var(--gold);
+}
+
+.dashboard-card h3 {
+    color: var(--burgundy);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: var(--text-light);
+    font-size: 14px;
+    min-height: 48px;
+    margin-bottom: 22px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: var(--burgundy);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.dashboard-card a:hover {
+    background: var(--brown);
+    color: var(--gold-light);
+}
+
+/* ========================================
+   BUTTONS - DUNG CHUNG
+======================================== */
+
+button,
+input[type="submit"] {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn,
+button,
+input[type="submit"] {
+    transition: 0.25s ease;
+}
+
+/* ========================================
+   TABLE - CAC TRANG QUAN LY
+======================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td {
+    font-size: 14px;
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: #FAF5EE;
+}
+
+/* ========================================
+   FORM - CAC TRANG THEM / SUA
+======================================== */
+
+form {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+    margin-top: 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196, 154, 90, 0.15);
+}
+
+label {
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        padding: 8px;
+        margin-bottom: 12px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 22px;
+    }
+
+    .welcome-section {
+        padding: 25px 22px;
+    }
+
+    .welcome-section h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 520px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}
+
+/* ========================================
+   QUAN LY HIEN VAT
+======================================== */
+
+/* Thanh cong cu */
+.artifact-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.artifact-toolbar h2 {
+    font-size: 21px;
+    color: var(--burgundy);
+    font-weight: 700;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--burgundy);
+    color: var(--white);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.btn-add:hover {
+    background: var(--brown);
+    color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 40, 32, 0.15);
+}
+
+/* Tim kiem */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 150px;
+    margin: 0;
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFDFA;
+    color: var(--text);
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196, 154, 90, 0.13);
+}
+
+.search-form button {
+    border: none;
+    background: var(--burgundy);
+    color: var(--white);
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: var(--brown);
+}
+
+.search-form>a {
+    color: var(--burgundy);
+    background: var(--cream);
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.search-form>a:hover {
+    background: var(--cream-dark);
+}
+
+/* Khung bang */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Bang hien vat */
+.artifact-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    margin: 0;
+    background: var(--white);
+}
+
+.artifact-table thead {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+.artifact-table th {
+    padding: 16px 13px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: none;
+}
+
+.artifact-table td {
+    padding: 13px;
+    color: var(--text);
+    font-size: 13px;
+    border-bottom: 1px solid #EEE5D9;
+    vertical-align: middle;
+}
+
+.artifact-table tbody tr {
+    transition: background 0.2s;
+}
+
+.artifact-table tbody tr:hover {
+    background: #FBF6EF;
+}
+
+.artifact-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Anh hien vat */
+.artifact-thumbnail {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    display: block;
+}
+
+.artifact-table td span {
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+/* Cot ten hien vat */
+.artifact-table td:nth-child(3) {
+    font-weight: 600;
+    color: var(--burgundy);
+    min-width: 150px;
+}
+
+/* Nut thao tac */
+.action-buttons {
+    white-space: nowrap;
+    min-width: 125px;
+}
+
+.action-buttons>a {
+    display: inline-block;
+    background: #F3E6CC;
+    color: #76511F;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 4px;
+    transition: 0.2s;
+}
+
+.action-buttons>a:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.action-buttons form {
+    display: inline-block;
+    margin: 0;
+}
+
+.action-buttons .btn-delete {
+    border: none;
+    background: #F6E4E1;
+    color: #A3332D;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-buttons .btn-delete:hover {
+    background: #A3332D;
+    color: var(--white);
+}
+
+/* Thong bao khong co du lieu */
+.artifact-table tbody td[colspan="8"] {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Tong so hien vat */
+.artifact-count {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 18px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--burgundy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .artifact-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+        padding: 13px;
+    }
+
+    .search-form input[type="text"] {
+        flex-basis: 100%;
+    }
+
+    .search-form button,
+    .search-form>a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .table-container {
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .artifact-toolbar h2 {
+        font-size: 19px;
+    }
+
+    .btn-add {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   TRANG THEM HIEN VAT
+======================================== */
+
+.artifact-form-page {
+    max-width: 1050px;
+    margin: 25px auto;
+}
+
+/* Nut quay lai */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--burgundy);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+    transform: translateX(-3px);
+}
+
+/* Khung form */
+.artifact-create-form {
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+/* Tieu de nhom */
+.form-section-title {
+    color: var(--burgundy);
+    font-size: 18px;
+    font-weight: 700;
+    padding-bottom: 13px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section-title:not(:first-child) {
+    margin-top: 32px;
+}
+
+/* Bo cuc form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    margin-bottom: 21px;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--brown);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.form-group input:not([type="file"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    margin: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFDFA;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(196, 154, 90, 0.13);
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #AA9A8C;
+}
+
+/* Truong mo ta chiem full dong */
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Khu vuc tai file */
+.form-group input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: 1px dashed var(--gold);
+    border-radius: 9px;
+    background: #FCF8F1;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background: var(--brown);
+}
+
+/* Ghi chu */
+.form-help {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Thong bao */
+.error-message,
+.success-message {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 18px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.error-message {
+    background: #FBEAE7;
+    color: #A3332D;
+    border: 1px solid #EBC5BE;
+}
+
+.success-message {
+    background: #EAF4EA;
+    color: #356B3C;
+    border: 1px solid #C8DFC9;
+}
+
+/* Nut luu */
+.artifact-create-form button[type="submit"],
+.main-content>form button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--burgundy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.artifact-create-form button[type="submit"]:hover,
+.main-content>form button[type="submit"]:hover {
+    background: var(--brown);
+    color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 40, 32, 0.15);
+}
+
+/* Khu vuc nut hanh dong */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    background: var(--cream-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .artifact-create-form {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .artifact-create-form {
+        padding: 17px 13px;
+    }
+
+    .form-group label {
+        font-size: 13px;
+    }
+}
+
+/* FORM SUA HIEN VAT */
+.artifact-create-form {
+    max-width: 1050px;
+    margin: 22px auto;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.form-section-title {
+    color: var(--burgundy);
+    font-size: 18px;
+    padding-bottom: 13px;
+    margin: 10px 0 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.artifact-create-form .form-group {
+    margin-bottom: 23px;
+}
+
+.artifact-create-form .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--brown);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.artifact-create-form .form-group input:not([type="file"]),
+.artifact-create-form .form-group select,
+.artifact-create-form .form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFDFA;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.artifact-create-form .form-group input:focus,
+.artifact-create-form .form-group select:focus,
+.artifact-create-form .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196, 154, 90, 0.13);
+}
+
+.artifact-create-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.artifact-create-form .form-group img {
+    display: block;
+    width: 180px;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid var(--cream-dark);
+    border-radius: 10px;
+    padding: 4px;
+    margin: 10px 0 18px;
+}
+
+.artifact-create-form input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: 1px dashed var(--gold);
+    border-radius: 9px;
+    background: #FCF8F1;
+}
+
+.artifact-create-form input[type="file"]::file-selector-button {
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.artifact-create-form small {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.artifact-create-form .form-group p {
+    color: var(--text-light);
+    font-size: 13px;
+    margin: 8px 0 14px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--burgundy);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0 15px;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.artifact-create-form button[type="submit"] {
+    padding: 13px 28px;
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.artifact-create-form button[type="submit"]:hover {
+    background: var(--brown);
+    color: var(--gold-light);
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.error-message,
+.success-message {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #A3332D;
+    background: #FBEAE7;
+    border: 1px solid #EBC5BE;
+}
+
+.success-message {
+    color: #356B3C;
+    background: #EAF4EA;
+    border: 1px solid #C8DFC9;
+}
+
+@media (max-width: 768px) {
+    .artifact-create-form {
+        padding: 22px 17px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+        text-align: center;
+    }
+}
